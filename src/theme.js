@@ -12,13 +12,13 @@ export const TERRACOTTA = "#a8452a";
 export const CARD_SHADOW = "0 24px 48px -16px rgba(6,28,20,0.55), 0 10px 20px -10px rgba(6,28,20,0.35)";
 
 export const fontBrand = { fontFamily: "'Rowdies', 'Bebas Neue', sans-serif", letterSpacing: "0.02em" };
-export const fontDisplay = { fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.03em" };
+export const fontDisplay = { fontFamily: "'Fredoka', 'Nunito', sans-serif", fontWeight: 600, letterSpacing: "0.01em" };
 export const fontFun = { fontFamily: "'Fredoka', sans-serif" };
-export const fontBody = { fontFamily: "'Inter', sans-serif" };
+export const fontBody = { fontFamily: "'Nunito', 'Inter', sans-serif" };
 export const fontMono = { fontFamily: "'Space Mono', monospace" };
 
 export const FONT_IMPORT =
-  "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Rowdies:wght@400;700&display=swap');";
+  "@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Rowdies:wght@400;700&family=Space+Mono:wght@400;700&display=swap');";
 
 // Each game gets its own accent color layered on top of the shared felt/paper theme.
 export const GAME_ACCENTS = {

@@ -3,6 +3,8 @@ import { ArrowLeft, RotateCcw, Eraser } from "lucide-react";
 import { PAPER, INK, PAPER_LINE, RED, fontDisplay, fontBody } from "../theme.js";
 import RulesModal, { RulesButton } from "./RulesModal.jsx";
 
+const TITLE_EMOJI = { "Yam's": "🎲", "Belote": "♥️", "Tarot": "🔮", "Rami": "🎴", "Président": "👑", "Uno": "🌈", "Skip-Bo": "🔢", "Skyjo": "🏔️", "Puissance 4": "🔴", "Morpion": "❌", "Dames": "⚫", "Time's Up": "⏱️", "Petit Bac": "✏️" };
+
 export default function GameHeader({ title, icon, accent, onBack, onClearScores, onNewSetup, showResetControls, singleAction, rules }) {
   const [confirming, setConfirming] = useState(null); // null | 'scores' | 'new'
   const [showRules, setShowRules] = useState(false);
@@ -20,8 +22,8 @@ export default function GameHeader({ title, icon, accent, onBack, onClearScores,
             <ArrowLeft size={18} />
           </button>
           {accent ? (
-            <div style={{ background: accent }} className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-inner">
-              {icon}
+            <div style={{ background: accent, border: `2.5px solid ${PAPER}`, fontSize: 20 }} className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-inner">
+              {TITLE_EMOJI[title] || icon}
             </div>
           ) : (
             icon

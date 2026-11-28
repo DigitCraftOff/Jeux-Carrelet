@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import CardFace from "../components/CardFace.jsx";
 import { getInvite } from "../multiplayer/invite.js";
 import { setLiveNames, liveName } from "../multiplayer/liveNames.js";
 import { Wifi, Trophy, Layers as StockIcon } from "lucide-react";
@@ -17,31 +18,7 @@ function seatLabel(seat, mySeat) {
 
 function Card({ c, size = "normal", selected, onClick }) {
   const isRed = c.suit === "♥" || c.suit === "♦";
-  const w = size === "small" ? 40 : 52;
-  const h = w * 1.4;
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        width: w,
-        height: h,
-        background: "linear-gradient(160deg, #faf5ea 0%, #f0e9d8 100%)",
-        border: `2px solid ${selected ? GOLD : "#e4dcc4"}`,
-        borderRadius: 7,
-        boxShadow: selected ? `0 0 0 2px ${GOLD}, 0 3px 6px rgba(0,0,0,0.2)` : "0 1px 0 rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.15)",
-        color: isRed ? RED : INK,
-        fontFamily: "'Space Mono', monospace",
-        fontWeight: 700,
-        fontSize: size === "small" ? 13 : 15,
-        transform: selected ? "translateY(-8px)" : "none",
-        transition: "transform 0.15s ease",
-      }}
-      className="shrink-0 flex flex-col items-center justify-center active:scale-95"
-    >
-      <span>{RANK_LABEL[c.rank] || c.rank}</span>
-      <span>{c.suit}</span>
-    </button>
-  );
+  return <CardFace label={RANK_LABEL[c.rank] || c.rank} symbol={c.suit} color={isRed ? RED : INK} size={size} selected={selected} onClick={onClick} />;
 }
 
 function MeldGroup({ cards }) {

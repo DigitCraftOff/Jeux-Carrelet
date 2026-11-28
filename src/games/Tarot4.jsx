@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import CardFace from "../components/CardFace.jsx";
 import { Moon, Trophy, RefreshCw } from "lucide-react";
 import GameScreen from "../components/GameScreen.jsx";
 import GameHeader from "../components/GameHeader.jsx";
@@ -118,34 +119,10 @@ function suitLabel(c) {
   return RANK_LABEL[c.rank] || String(c.rank);
 }
 
-function Card({ c, onClick, disabled, small }) {
+function Card({ c, onClick, disabled, small, selected }) {
   const isRed = c.suit === "♥" || c.suit === "♦";
   const isTrump = c.suit === "atout" || c.suit === "excuse";
-  const w = small ? 32 : 44;
-  const h = w * 1.4;
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      style={{
-        width: w,
-        height: h,
-        background: isTrump ? "linear-gradient(160deg, #efe6d0 0%, #e2d5b0 100%)" : "linear-gradient(160deg, #faf5ea 0%, #f0e9d8 100%)",
-        border: "2px solid #e4dcc4",
-        borderRadius: 6,
-        boxShadow: "0 1px 0 rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.15)",
-        color: isTrump ? "#7c4dff" : isRed ? RED : INK,
-        ...fontMono,
-        fontWeight: 700,
-        fontSize: small ? 10 : 12,
-        opacity: disabled ? 0.35 : 1,
-      }}
-      className="shrink-0 flex flex-col items-center justify-center active:scale-95 transition"
-    >
-      <span>{suitLabel(c)}</span>
-      {c.suit !== "excuse" && <span>{c.suit === "atout" ? "🂠" : c.suit}</span>}
-    </button>
-  );
+  return <CardFace label={suitLabel(c)} symbol={c.suit === "excuse" ? "🃏" : c.suit === "atout" ? "★" : c.suit} color={isTrump ? "#6b4a8a" : isRed ? RED : INK} tone={isTrump ? "trump" : "normal"} small={small} selected={selected} onClick={onClick} disabled={disabled} />;
 }
 
 function freshDeal() {
@@ -402,7 +379,7 @@ function Play() {
               </button>
             </div>
           )}
-          <div className="flex flex-wrap gap-1 justify-center">
+          <div style={{ background: "linear-gradient(180deg,#9a7747,#6b4f2d)", border: "3px solid #3f2d17", borderRadius: 14, boxShadow: "inset 0 4px 8px rgba(0,0,0,.4)" }} className="flex flex-wrap gap-1.5 justify-center p-3 pt-4">
             {hands[0].map((c) => (
               <Card key={c.id} c={c} small disabled />
             ))}
@@ -449,15 +426,15 @@ function Play() {
               Preneur : {SEAT_NAMES[bestBid.seat]} ({CONTRACTS.find((c) => c.id === bestBid.contract).label}) · {thinking ? `${SEAT_NAMES[turnSeat]} joue…` : turnSeat === 0 ? "À toi de jouer" : ""}
             </span>
           </div>
-          <div style={{ minHeight: 70 }} className="flex items-center justify-center gap-2">
+          <div style={{ minHeight: 120, background: "radial-gradient(ellipse at 50% 30%, #2a6b52 0%, #1f4a3a 70%, #163528 100%)", border: "4px solid #6b5636", boxShadow: "inset 0 3px 12px rgba(0,0,0,.5)" }} className="flex items-center justify-center gap-2 rounded-2xl px-2 py-3">
             {trick.map((t, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
-                <span style={{ ...fontBody, fontSize: 9, color: "#8d7a52" }}>{SEAT_NAMES[t.seat]}</span>
+                <span style={{ ...fontBody, fontSize: 9, color: "rgba(250,245,230,0.8)" }}>{SEAT_NAMES[t.seat]}</span>
                 <Card c={t.card} small disabled />
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap gap-1 justify-center">
+          <div style={{ background: "linear-gradient(180deg,#9a7747,#6b4f2d)", border: "3px solid #3f2d17", borderRadius: 14, boxShadow: "inset 0 4px 8px rgba(0,0,0,.4)" }} className="flex flex-wrap gap-1.5 justify-center p-3 pt-4">
             {hands[0].map((c) => (
               <Card key={c.id} c={c} onClick={() => playCard(0, c)} disabled={turnSeat !== 0 || !legalForHuman.some((l) => l.id === c.id)} />
             ))}

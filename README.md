@@ -37,6 +37,10 @@ Plusieurs jeux proposent aussi un mode « compteur / fiche de score » pour joue
 
 Couleurs et polices : `src/theme.js` (crème, vert du logo, terracotta). Logo : `public/logo-carrelet.png` (icônes de l'appli générées à partir de lui). Accueil : `src/Home.jsx`.
 
+## Interface
+
+Style « jeu » : tuiles colorées avec emojis sur l'accueil, boutons à relief, cartes unifiées (`src/components/CardFace.jsx`), polices Fredoka / Nunito. Le CSS est intégré au JavaScript (`src/main.jsx`) : l'appli ne peut pas s'afficher « sans style » même avec un cache périmé.
+
 ## Structure
 
 - `src/games/*Engine.js` : règles pures, partagées par le mode ordi et le mode en ligne (testables sans navigateur).

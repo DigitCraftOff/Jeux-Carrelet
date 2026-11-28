@@ -3,35 +3,35 @@ import { Dices, Moon, Heart, Spade, Layers, Sparkles, CircleDot, Crown, Circle, 
 import GameScreen from "./components/GameScreen.jsx";
 import NicknamePrompt from "./components/NicknamePrompt.jsx";
 import { useProfileName } from "./hooks/useProfileName.js";
-import { PAPER, INK, GOLD, FELT, TERRACOTTA, GAME_ACCENTS, fontBrand, fontFun, fontBody } from "./theme.js";
+import { PAPER, INK, GOLD, FELT, TERRACOTTA, GAME_ACCENTS, fontBrand, fontDisplay, fontFun, fontBody } from "./theme.js";
 
 const SHELVES = [
   {
     label: "Dés & cartes",
     games: [
-      { id: "yams", name: "Yam's", desc: "Contre l'ordi ou en salon", icon: Dices },
-      { id: "belote", name: "Belote", desc: "Contre l'ordi ou en salon", icon: Heart },
-      { id: "tarot", name: "Tarot", desc: "Contre l'ordi ou en salon", icon: Moon },
-      { id: "rami", name: "Rami", desc: "Contre l'ordi ou en salon", icon: Spade },
-      { id: "president", name: "Président", desc: "Contre l'ordi ou en salon", icon: Crown },
-      { id: "uno", name: "Uno", desc: "Contre l'ordi ou en salon", icon: Sparkles },
-      { id: "skipbo", name: "Skip-Bo", desc: "Contre l'ordi ou en salon", icon: Layers },
-      { id: "skyjo", name: "Skyjo", desc: "Contre l'ordi ou en salon", icon: Layers },
+      { id: "yams", name: "Yam's", desc: "ordi · salon", icon: Dices },
+      { id: "belote", name: "Belote", desc: "ordi · salon", icon: Heart },
+      { id: "tarot", name: "Tarot", desc: "ordi · salon", icon: Moon },
+      { id: "rami", name: "Rami", desc: "ordi · salon", icon: Spade },
+      { id: "president", name: "Président", desc: "ordi · salon", icon: Crown },
+      { id: "uno", name: "Uno", desc: "ordi · salon", icon: Sparkles },
+      { id: "skipbo", name: "Skip-Bo", desc: "ordi · salon", icon: Layers },
+      { id: "skyjo", name: "Skyjo", desc: "ordi · salon", icon: Layers },
     ],
   },
   {
     label: "Plateau",
     games: [
-      { id: "puissance4", name: "Puissance 4", desc: "Contre l'ordi ou en salon", icon: Circle },
-      { id: "morpion", name: "Morpion", desc: "Contre l'ordi ou en salon", icon: Grid3x3 },
-      { id: "dames", name: "Dames", desc: "Contre l'ordi ou en salon", icon: CircleDot },
+      { id: "puissance4", name: "Puissance 4", desc: "ordi · salon", icon: Circle },
+      { id: "morpion", name: "Morpion", desc: "ordi · salon", icon: Grid3x3 },
+      { id: "dames", name: "Dames", desc: "ordi · salon", icon: CircleDot },
     ],
   },
   {
     label: "Ambiance",
     games: [
-      { id: "timesup", name: "Time's Up", desc: "Contre l'ordi ou en salon", icon: Timer },
-      { id: "petitbac", name: "Petit Bac", desc: "Contre l'ordi ou en salon", icon: Type },
+      { id: "timesup", name: "Time's Up", desc: "ordi · salon", icon: Timer },
+      { id: "petitbac", name: "Petit Bac", desc: "ordi · salon", icon: Type },
     ],
   },
 ];
@@ -40,8 +40,8 @@ const SHELVES = [
 function Garland() {
   const bulbs = [8, 22, 36, 50, 64, 78, 92];
   return (
-    <svg viewBox="0 0 100 14" preserveAspectRatio="none" style={{ width: "100%", height: 46 }} aria-hidden>
-      <path d="M0 2 Q 7 11 14 4 T 28 4 T 42 4 T 56 4 T 70 4 T 84 4 T 100 3" fill="none" stroke={TERRACOTTA} strokeWidth="0.35" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 1.5 }} />
+    <svg viewBox="0 0 100 14" preserveAspectRatio="none" style={{ width: "100%", maxWidth: 520, height: 46 }} aria-hidden>
+      <path d="M0 2 Q 7 11 14 4 T 28 4 T 42 4 T 56 4 T 70 4 T 84 4 T 100 3" fill="none" stroke={TERRACOTTA} vectorEffect="non-scaling-stroke" style={{ strokeWidth: 1.5 }} />
       {bulbs.map((x, i) => (
         <g key={x}>
           <line x1={x} y1={i % 2 ? 6.2 : 6.9} x2={x} y2={i % 2 ? 7.4 : 8.2} stroke={TERRACOTTA} style={{ strokeWidth: 1.2 }} vectorEffect="non-scaling-stroke" />
@@ -52,27 +52,33 @@ function Garland() {
   );
 }
 
+const EMOJI = {yams: "🎲", belote: "♥️", tarot: "🔮", rami: "🎴", president: "👑", uno: "🌈", skipbo: "🔢", skyjo: "🏔️", puissance4: "🔴", morpion: "❌", dames: "⚫", timesup: "⏱️", petitbac: "✏️"};
+
 function GameCard({ g, delay, onSelect }) {
-  const Icon = g.icon;
   const accent = GAME_ACCENTS[g.id] || TERRACOTTA;
   return (
     <button
       onClick={() => onSelect(g.id)}
       style={{
-        background: PAPER,
-        border: `2px solid ${TERRACOTTA}`,
-        boxShadow: `3px 4px 0 ${TERRACOTTA}`,
+        background: accent,
+        border: `3px solid ${INK}`,
+        boxShadow: `0 6px 0 ${INK}`,
         animationDelay: `${delay}s`,
+        borderRadius: 22,
+        padding: "14px 8px 12px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 4,
+        color: "#fff",
+        minHeight: 128,
+        justifyContent: "center",
       }}
-      className="gs-enter rounded-2xl p-3.5 flex flex-col items-center gap-2 active:translate-x-0.5 active:translate-y-0.5 transition"
+      className="gs-enter active:translate-y-1 transition"
     >
-      <div style={{ background: accent, border: `2px solid ${INK}` }} className="w-12 h-12 rounded-full flex items-center justify-center">
-        <Icon size={22} color={PAPER} />
-      </div>
-      <span style={{ ...fontBrand, color: TERRACOTTA, fontSize: 17, lineHeight: 1.1 }}>{g.name}</span>
-      <span style={{ ...fontBody, color: "#6b5a43" }} className="text-xs text-center">
-        {g.desc}
-      </span>
+      <span style={{ fontSize: 44, lineHeight: 1, filter: "drop-shadow(0 3px 0 rgba(0,0,0,.25))" }} aria-hidden>{EMOJI[g.id]}</span>
+      <span style={{ ...fontDisplay, fontSize: 21, lineHeight: 1.1, textShadow: "0 2px 0 rgba(0,0,0,.25)" }}>{g.name}</span>
+      <span style={{ ...fontBody, fontSize: 11, fontWeight: 700, background: "rgba(0,0,0,.22)", borderRadius: 99, padding: "2px 10px" }}>{g.desc}</span>
     </button>
   );
 }
@@ -96,8 +102,8 @@ export default function Home({ onSelect }) {
         <h1 style={{ ...fontBrand, color: TERRACOTTA, fontSize: "clamp(34px, 10vw, 52px)", lineHeight: 1 }} className="text-center mt-2">
           LE CARRELET
         </h1>
-        <p style={{ ...fontFun, color: FELT, letterSpacing: "0.18em", fontSize: 12 }} className="text-center font-semibold uppercase">
-          ✦ Les jeux du Carrelet ✦
+        <p style={{ ...fontDisplay, color: FELT, fontSize: 18 }} className="text-center">
+          Choisis un jeu et lance-toi ! 🎉
         </p>
         <p style={{ ...fontBody, color: "#6b5a43" }} className="text-xs text-center flex items-center gap-3 mt-1">
           <span className="flex items-center gap-1"><Bot size={13} /> contre l'ordi</span>
@@ -138,12 +144,12 @@ export default function Home({ onSelect }) {
         {filteredShelves.map((shelf, shelfIdx) => (
           <div key={shelf.label} className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <span style={{ ...fontBrand, color: FELT, fontSize: 14 }} className="whitespace-nowrap uppercase">
+              <span style={{ ...fontDisplay, color: FELT, fontSize: 20 }} className="whitespace-nowrap">
                 {shelf.label}
               </span>
               <div style={{ height: 0, borderTop: `2px dashed ${TERRACOTTA}`, opacity: 0.5, flex: 1 }} />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 14 }}>
               {shelf.games.map((g, idx) => (
                 <GameCard key={g.id} g={g} delay={(shelfIdx * 3 + idx) * 0.04} onSelect={onSelect} />
               ))}

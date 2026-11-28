@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import CardFace from "../components/CardFace.jsx";
 import { getInvite } from "../multiplayer/invite.js";
 import { setLiveNames, liveName } from "../multiplayer/liveNames.js";
 import { Wifi, Trophy } from "lucide-react";
@@ -19,33 +20,7 @@ function suitLabel(c) {
 function Card({ c, onClick, disabled, small, selected }) {
   const isRed = c.suit === "♥" || c.suit === "♦";
   const isTrump = c.suit === "atout" || c.suit === "excuse";
-  const w = small ? 32 : 44;
-  const h = w * 1.4;
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      style={{
-        width: w,
-        height: h,
-        background: isTrump ? "linear-gradient(160deg, #efe6d0 0%, #e2d5b0 100%)" : "linear-gradient(160deg, #faf5ea 0%, #f0e9d8 100%)",
-        border: `2px solid ${selected ? GOLD : "#e4dcc4"}`,
-        borderRadius: 6,
-        boxShadow: selected ? `0 0 0 2px ${GOLD}, 0 3px 6px rgba(0,0,0,0.2)` : "0 1px 0 rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.15)",
-        color: isTrump ? "#7c4dff" : isRed ? RED : INK,
-        fontFamily: "'Space Mono', monospace",
-        fontWeight: 700,
-        fontSize: small ? 10 : 12,
-        opacity: disabled ? 0.35 : 1,
-        transform: selected ? "translateY(-6px)" : "none",
-        transition: "transform 0.15s ease",
-      }}
-      className="shrink-0 flex flex-col items-center justify-center active:scale-95 transition"
-    >
-      <span>{suitLabel(c)}</span>
-      {c.suit !== "excuse" && <span>{c.suit === "atout" ? "🂠" : c.suit}</span>}
-    </button>
-  );
+  return <CardFace label={suitLabel(c)} symbol={c.suit === "excuse" ? "🃏" : c.suit === "atout" ? "★" : c.suit} color={isTrump ? "#6b4a8a" : isRed ? RED : INK} tone={isTrump ? "trump" : "normal"} small={small} selected={selected} onClick={onClick} disabled={disabled} />;
 }
 
 function seatLabel(seat, mySeat, humanSeatCount) {
@@ -213,7 +188,7 @@ function TableView({ state, dispatch, mySeat, isHost }) {
               {myTurn ? "À toi de jouer" : `${seatLabel(state.turnSeat, mySeat, humanSeatCount)} joue…`}
             </span>
           </div>
-          <div style={{ minHeight: 80, background: FELT }} className="flex items-center justify-center gap-2 rounded-xl px-2">
+          <div style={{ minHeight: 120, background: "radial-gradient(ellipse at 50% 30%, #2a6b52 0%, #1f4a3a 70%, #163528 100%)", border: "4px solid #6b5636", boxShadow: "inset 0 3px 12px rgba(0,0,0,.5)" }} className="flex items-center justify-center gap-2 rounded-2xl px-2 py-3">
             {state.trick.length === 0 && <span style={{ ...fontBody, color: "rgba(250,245,230,0.6)" }} className="text-xs">Le pli commence…</span>}
             {state.trick.map((t, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
