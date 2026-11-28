@@ -1,0 +1,175 @@
+import React, { useState, useMemo } from "react";
+import { Dices, Moon, Heart, Spade, Layers, Sparkles, CircleDot, Crown, Circle, Grid3x3, Type, Timer, Search, X, Lock, Bot, User, Pencil } from "lucide-react";
+import GameScreen from "./components/GameScreen.jsx";
+import NicknamePrompt from "./components/NicknamePrompt.jsx";
+import { useProfileName } from "./hooks/useProfileName.js";
+import { PAPER, INK, GOLD, FELT, TERRACOTTA, GAME_ACCENTS, fontBrand, fontFun, fontBody } from "./theme.js";
+
+const SHELVES = [
+  {
+    label: "Dés & cartes",
+    games: [
+      { id: "yams", name: "Yam's", desc: "Contre l'ordi ou en salon", icon: Dices },
+      { id: "belote", name: "Belote", desc: "Contre l'ordi ou en salon", icon: Heart },
+      { id: "tarot", name: "Tarot", desc: "Contre l'ordi ou en salon", icon: Moon },
+      { id: "rami", name: "Rami", desc: "Contre l'ordi ou en salon", icon: Spade },
+      { id: "president", name: "Président", desc: "Contre l'ordi ou en salon", icon: Crown },
+      { id: "uno", name: "Uno", desc: "Contre l'ordi ou en salon", icon: Sparkles },
+      { id: "skipbo", name: "Skip-Bo", desc: "Contre l'ordi ou en salon", icon: Layers },
+      { id: "skyjo", name: "Skyjo", desc: "Contre l'ordi ou en salon", icon: Layers },
+    ],
+  },
+  {
+    label: "Plateau",
+    games: [
+      { id: "puissance4", name: "Puissance 4", desc: "Contre l'ordi ou en salon", icon: Circle },
+      { id: "morpion", name: "Morpion", desc: "Contre l'ordi ou en salon", icon: Grid3x3 },
+      { id: "dames", name: "Dames", desc: "Contre l'ordi ou en salon", icon: CircleDot },
+    ],
+  },
+  {
+    label: "Ambiance",
+    games: [
+      { id: "timesup", name: "Time's Up", desc: "Contre l'ordi ou en salon", icon: Timer },
+      { id: "petitbac", name: "Petit Bac", desc: "Contre l'ordi ou en salon", icon: Type },
+    ],
+  },
+];
+
+/** Hand-drawn string of festoon lights, like on the Carrelet poster. */
+function Garland() {
+  const bulbs = [8, 22, 36, 50, 64, 78, 92];
+  return (
+    <svg viewBox="0 0 100 14" preserveAspectRatio="none" style={{ width: "100%", height: 46 }} aria-hidden>
+      <path d="M0 2 Q 7 11 14 4 T 28 4 T 42 4 T 56 4 T 70 4 T 84 4 T 100 3" fill="none" stroke={TERRACOTTA} strokeWidth="0.35" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 1.5 }} />
+      {bulbs.map((x, i) => (
+        <g key={x}>
+          <line x1={x} y1={i % 2 ? 6.2 : 6.9} x2={x} y2={i % 2 ? 7.4 : 8.2} stroke={TERRACOTTA} style={{ strokeWidth: 1.2 }} vectorEffect="non-scaling-stroke" />
+          <ellipse cx={x} cy={i % 2 ? 9.1 : 9.9} rx="1.1" ry="1.5" fill={GOLD} stroke={TERRACOTTA} style={{ strokeWidth: 1 }} vectorEffect="non-scaling-stroke" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function GameCard({ g, delay, onSelect }) {
+  const Icon = g.icon;
+  const accent = GAME_ACCENTS[g.id] || TERRACOTTA;
+  return (
+    <button
+      onClick={() => onSelect(g.id)}
+      style={{
+        background: PAPER,
+        border: `2px solid ${TERRACOTTA}`,
+        boxShadow: `3px 4px 0 ${TERRACOTTA}`,
+        animationDelay: `${delay}s`,
+      }}
+      className="gs-enter rounded-2xl p-3.5 flex flex-col items-center gap-2 active:translate-x-0.5 active:translate-y-0.5 transition"
+    >
+      <div style={{ background: accent, border: `2px solid ${INK}` }} className="w-12 h-12 rounded-full flex items-center justify-center">
+        <Icon size={22} color={PAPER} />
+      </div>
+      <span style={{ ...fontBrand, color: TERRACOTTA, fontSize: 17, lineHeight: 1.1 }}>{g.name}</span>
+      <span style={{ ...fontBody, color: "#6b5a43" }} className="text-xs text-center">
+        {g.desc}
+      </span>
+    </button>
+  );
+}
+
+export default function Home({ onSelect }) {
+  const [query, setQuery] = useState("");
+  const [profileName, setProfileName] = useProfileName();
+  const [editingName, setEditingName] = useState(false);
+
+  const filteredShelves = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return SHELVES;
+    return SHELVES.map((shelf) => ({ ...shelf, games: shelf.games.filter((g) => g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)) })).filter((shelf) => shelf.games.length > 0);
+  }, [query]);
+
+  return (
+    <GameScreen tone="cream">
+      <div className="w-full max-w-3xl flex flex-col items-center gap-1 mb-5" style={{ marginTop: -8 }}>
+        <Garland />
+        <img src="/logo-carrelet.png" alt="Le Carrelet" width={92} height={92} style={{ borderRadius: "50%", border: `3px solid ${FELT}`, boxShadow: `0 6px 0 -2px ${TERRACOTTA}` }} className="-mt-1" />
+        <h1 style={{ ...fontBrand, color: TERRACOTTA, fontSize: "clamp(34px, 10vw, 52px)", lineHeight: 1 }} className="text-center mt-2">
+          LE CARRELET
+        </h1>
+        <p style={{ ...fontFun, color: FELT, letterSpacing: "0.18em", fontSize: 12 }} className="text-center font-semibold uppercase">
+          ✦ Les jeux du Carrelet ✦
+        </p>
+        <p style={{ ...fontBody, color: "#6b5a43" }} className="text-xs text-center flex items-center gap-3 mt-1">
+          <span className="flex items-center gap-1"><Bot size={13} /> contre l'ordi</span>
+          <span className="flex items-center gap-1"><Lock size={12} /> en salon privé</span>
+        </p>
+        <button
+          onClick={() => setEditingName(true)}
+          style={{ background: profileName ? GOLD : FELT, color: profileName ? INK : PAPER, border: `2px solid ${INK}`, ...fontBody }}
+          className="rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 mt-2 active:scale-95 transition"
+        >
+          <User size={13} /> {profileName ? profileName : "Choisis ton pseudo"} <Pencil size={11} />
+        </button>
+      </div>
+
+      <div style={{ background: PAPER, border: `2px solid ${FELT}` }} className="w-full max-w-md rounded-full flex items-center gap-2 px-4 py-2.5 mb-6">
+        <Search size={16} color={FELT} />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Chercher un jeu…"
+          style={{ ...fontBody, color: INK, background: "transparent" }}
+          className="flex-1 outline-none text-sm"
+        />
+        {query && (
+          <button onClick={() => setQuery("")} aria-label="Effacer">
+            <X size={16} color={FELT} />
+          </button>
+        )}
+      </div>
+
+      {filteredShelves.length === 0 && (
+        <p style={{ ...fontBody, color: "#6b5a43" }} className="text-sm text-center mt-4">
+          Aucun jeu ne correspond à "{query}".
+        </p>
+      )}
+
+      <div className="w-full max-w-3xl flex flex-col gap-7">
+        {filteredShelves.map((shelf, shelfIdx) => (
+          <div key={shelf.label} className="flex flex-col gap-3">
+            <div className="flex items-center gap-3">
+              <span style={{ ...fontBrand, color: FELT, fontSize: 14 }} className="whitespace-nowrap uppercase">
+                {shelf.label}
+              </span>
+              <div style={{ height: 0, borderTop: `2px dashed ${TERRACOTTA}`, opacity: 0.5, flex: 1 }} />
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              {shelf.games.map((g, idx) => (
+                <GameCard key={g.id} g={g} delay={(shelfIdx * 3 + idx) * 0.04} onSelect={onSelect} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p style={{ ...fontFun, color: TERRACOTTA }} className="text-xs mt-8 mb-2 font-semibold text-center">Chaque moment trouve le Carrelet !</p>
+      {editingName && (
+        <div
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 50 }}
+          className="flex items-center justify-center p-4"
+          onClick={() => setEditingName(false)}
+        >
+          <div onClick={(e) => e.stopPropagation()} className="w-full flex justify-center">
+            <NicknamePrompt
+              initial={profileName || ""}
+              subtitle="Ton pseudo est enregistré sur cet appareil et utilisé dans tous les jeux."
+              onReady={(n) => {
+                setProfileName(n);
+                setEditingName(false);
+              }}
+            />
+          </div>
+        </div>
+      )}
+    </GameScreen>
+  );
+}
