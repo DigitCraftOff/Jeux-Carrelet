@@ -36,7 +36,13 @@ export default function GameScreen({ children, tone = "green" }) {
         @keyframes gs-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .gs-enter { animation: gs-fade-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
       `}</style>
-      <div className="gs-enter w-full flex flex-col items-center">{children}</div>
+      {!cream && (
+        <>
+          <img src="/illus/chef.png" alt="" style={{ position: "fixed", left: 6, bottom: 0, height: 150, opacity: 0.09, filter: "brightness(0) invert(1)", pointerEvents: "none" }} />
+          <img src="/illus/serveur.png" alt="" style={{ position: "fixed", right: 6, bottom: 0, height: 150, opacity: 0.09, filter: "brightness(0) invert(1)", pointerEvents: "none" }} />
+        </>
+      )}
+      <div className="gs-enter w-full flex flex-col items-center" style={{ position: "relative", zIndex: 1 }}>{children}</div>
     </div>
   );
 }

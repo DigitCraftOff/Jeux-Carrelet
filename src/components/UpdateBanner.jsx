@@ -22,6 +22,15 @@ export default function UpdateBanner() {
     },
   });
 
+  // On the home screen nothing can be lost, so apply the new version straight away
+  // (mid-game a reload would cut an online room, so there we only show the banner).
+  React.useEffect(() => {
+    if (!needRefresh) return;
+    let screen = "home";
+    try { screen = JSON.parse(localStorage.getItem("ludo:screen") || '"home"'); } catch { /* default */ }
+    if (screen === "home") updateServiceWorker(true);
+  }, [needRefresh]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!needRefresh) return null;
 
   return (

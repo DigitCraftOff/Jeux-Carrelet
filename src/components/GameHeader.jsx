@@ -3,7 +3,7 @@ import { ArrowLeft, RotateCcw, Eraser } from "lucide-react";
 import { PAPER, INK, PAPER_LINE, RED, fontDisplay, fontBody } from "../theme.js";
 import RulesModal, { RulesButton } from "./RulesModal.jsx";
 
-const TITLE_EMOJI = { "Yam's": "🎲", "Belote": "♥️", "Tarot": "🔮", "Rami": "🎴", "Président": "👑", "Uno": "🌈", "Skip-Bo": "🔢", "Skyjo": "🏔️", "Puissance 4": "🔴", "Morpion": "❌", "Dames": "⚫", "Time's Up": "⏱️", "Petit Bac": "✏️" };
+const TITLE_EMOJI = { "Yam's": "🎲", "Belote": "🍷", "Tarot": "🌙", "Rami": "🍇", "Président": "🎩", "Uno": "🌻", "Skip-Bo": "🍀", "Skyjo": "🪁", "Puissance 4": "🟡", "Morpion": "⭕", "Dames": "👸", "Time's Up": "⏳", "Petit Bac": "🍋" };
 
 export default function GameHeader({ title, icon, accent, onBack, onClearScores, onNewSetup, showResetControls, singleAction, rules }) {
   const [confirming, setConfirming] = useState(null); // null | 'scores' | 'new'
