@@ -58,8 +58,8 @@ export default function Home({ onSelect }) {
   return (
     <GameScreen tone="cream">
       <div className="w-full max-w-3xl flex flex-col items-center gap-3 mb-6">
-        <img src="/illus/titre.png" alt="Le Carrelet" style={{ width: "min(62vw, 260px)", marginTop: 4 }} />
-        <img src="/illus/scene.png" alt="" style={{ width: "100%", maxWidth: 520 }} />
+        <img src="/illus/titre.svg" alt="Le Carrelet" style={{ width: "min(62vw, 260px)", marginTop: 4 }} />
+        <img src="/illus/scene.svg" alt="" style={{ width: "100%", maxWidth: 520 }} />
         <p style={{ ...fontDisplay, color: FELT, fontSize: 22 }} className="text-center">À table, on joue ! 🎉</p>
         <p style={{ ...fontBody, color: "#6b5a43" }} className="text-sm text-center">Seul contre l'ordi, ou avec tes voisins de table.</p>
         <button
@@ -87,9 +87,9 @@ export default function Home({ onSelect }) {
         ))}
       </div>
       <div className="flex items-end justify-center gap-4 mt-8">
-        <img src="/illus/chef.png" alt="" style={{ height: 120 }} />
+        <img src="/illus/chef.svg" alt="" style={{ height: 120 }} />
         <p style={{ ...fontFun, color: TERRACOTTA, maxWidth: 130 }} className="text-sm mb-8 font-bold text-center">Bon appétit et bonne partie !</p>
-        <img src="/illus/serveur.png" alt="" style={{ height: 120 }} />
+        <img src="/illus/serveur.svg" alt="" style={{ height: 120 }} />
       </div>
       <p style={{ ...fontBody, color: "#9a8a6e", fontSize: 10 }} className="text-center mb-3">version du {__BUILD__}</p>
       {editingName && (

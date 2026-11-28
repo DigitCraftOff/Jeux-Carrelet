@@ -38,8 +38,8 @@ export default function GameScreen({ children, tone = "green" }) {
       `}</style>
       {!cream && (
         <>
-          <img src="/illus/chef.png" alt="" style={{ position: "fixed", left: 6, bottom: 0, height: 150, opacity: 0.09, filter: "brightness(0) invert(1)", pointerEvents: "none" }} />
-          <img src="/illus/serveur.png" alt="" style={{ position: "fixed", right: 6, bottom: 0, height: 150, opacity: 0.09, filter: "brightness(0) invert(1)", pointerEvents: "none" }} />
+          <img src="/illus/chef.svg" alt="" style={{ position: "fixed", left: 6, bottom: 0, height: 150, opacity: 0.09, filter: "brightness(0) invert(1)", pointerEvents: "none" }} />
+          <img src="/illus/serveur.svg" alt="" style={{ position: "fixed", right: 6, bottom: 0, height: 150, opacity: 0.09, filter: "brightness(0) invert(1)", pointerEvents: "none" }} />
         </>
       )}
       <div className="gs-enter w-full flex flex-col items-center" style={{ position: "relative", zIndex: 1 }}>{children}</div>
